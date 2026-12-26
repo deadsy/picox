@@ -1,0 +1,36 @@
+--- ./src/boards/include/boards/waveshare_rp2350_zero.h	2026-04-13 17:40:01.032181167 -0700
++++ ./src/boards/include/boards/waveshare_rp2350_zero.h	2026-04-13 17:41:48.184831366 -0700
+@@ -18,7 +18,7 @@
+ #define WAVESHARE_RP2350_ZERO
+ 
+ // --- RP2350 VARIANT ---
+-#define PICO_RP2350A 1
++#define PICO_RP2350A 0
+ 
+ // --- UART ---
+ #ifndef PICO_DEFAULT_UART
+@@ -38,7 +38,7 @@
+ 
+ // --- I2C ---
+ #ifndef PICO_DEFAULT_I2C
+-#define PICO_DEFAULT_I2C 1
++#define PICO_DEFAULT_I2C 0
+ #endif
+ #ifndef PICO_DEFAULT_I2C_SDA_PIN
+ #define PICO_DEFAULT_I2C_SDA_PIN 6
+@@ -69,12 +69,12 @@
+ #define PICO_BOOT_STAGE2_CHOOSE_W25Q080 1
+ 
+ #ifndef PICO_FLASH_SPI_CLKDIV
+-#define PICO_FLASH_SPI_CLKDIV 3
++#define PICO_FLASH_SPI_CLKDIV 2
+ #endif
+ 
+-pico_board_cmake_set_default(PICO_FLASH_SIZE_BYTES, (4 * 1024 * 1024))
++pico_board_cmake_set_default(PICO_FLASH_SIZE_BYTES, (16 * 1024 * 1024))
+ #ifndef PICO_FLASH_SIZE_BYTES
+-#define PICO_FLASH_SIZE_BYTES (4 * 1024 * 1024)
++#define PICO_FLASH_SIZE_BYTES (16 * 1024 * 1024)
+ #endif
+ // Drive high to force power supply into PWM mode (lower ripple on 3V3 at light loads)
+ #define PICO_SMPS_MODE_PIN 23

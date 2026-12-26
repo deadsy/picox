@@ -21,7 +21,8 @@ SRC_PATH = $(TOP)/app0 # blink led, serial output
 #BOARD = pico
 #BOARD = pico2
 #BOARD = vgaboard
-BOARD = pimoroni_pico_plus2_rp2350
+# BOARD = pimoroni_pico_plus2_rp2350
+BOARD = waveshare_rp2350_zero
 
 # pick a compiler
 #COMPILER = pico_riscv_gcc

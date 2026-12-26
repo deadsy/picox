@@ -39,6 +39,7 @@ $(SDK_TGZ):
 .stamp_sdk: $(SDK_TGZ) .stamp_usb .stamp_tls .stamp_lwip .stamp_bt .stamp_cyw
 	mkdir -p $(SDK_DIR)
 	tar -C $(SDK_DIR) -zxf $(SDK_TGZ) --strip-components 1
+	patch -d $(SDK_DIR) -p1 < 100-waveshare.patch
 	touch $@
 
 #------------------------------------------------------------------------------
