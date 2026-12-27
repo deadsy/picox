@@ -16,7 +16,7 @@ PIO Code Testing and Experiments
 
 //-----------------------------------------------------------------------------
 
-static int setup_pio(const pio_program_t * program, PIO * pio, uint * sm, uint * offset, uint pin, uint16_t divisor) {
+static int setup_pio(const pio_program_t *program, PIO *pio, uint *sm, uint *offset, uint pin, uint16_t divisor) {
 	log_info("%s()", __func__);
 
 	// load the program on a free pio and state machine

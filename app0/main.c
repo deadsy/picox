@@ -5,7 +5,7 @@
 
 //-----------------------------------------------------------------------------
 
-#define UART uart0
+#define UART uart1
 
 //-----------------------------------------------------------------------------
 
@@ -15,6 +15,14 @@ static void con_putc(char c) {
 
 static void con_puts(const char *s) {
 	uart_puts(UART, s);
+}
+
+static char con_getc(void) {
+	return uart_getc(UART);
+}
+
+static bool con_is_readable(void) {
+	return uart_is_readable(UART);
 }
 
 //-----------------------------------------------------------------------------
@@ -115,13 +123,13 @@ static void picoMon(void) {
 
 int main(void) {
 
-	const uint LED_PIN = 25;
+	const uint LED_PIN = PICO_DEFAULT_LED_PIN;
 	gpio_init(LED_PIN);
 	gpio_set_dir(LED_PIN, GPIO_OUT);
 
-	uart_init(uart0, 115200);
-	gpio_set_function(0, GPIO_FUNC_UART);
-	gpio_set_function(1, GPIO_FUNC_UART);
+	uart_init(UART, 115200);
+	gpio_set_function(PICO_DEFAULT_UART_TX_PIN, GPIO_FUNC_UART);
+	gpio_set_function(PICO_DEFAULT_UART_RX_PIN, GPIO_FUNC_UART);
 
 	picoMon();
 
@@ -130,6 +138,15 @@ int main(void) {
 	sprintf(tmp, "%f\r\n", x);
 	con_puts(tmp);
 
+	// console rx chars (hex codes)
+	while (1) {
+		if (con_is_readable()) {
+			put_hex8(con_getc());
+			con_puts("\r\n");
+		}
+	}
+
+	// led blink
 	while (1) {
 		gpio_put(LED_PIN, 1);
 		sleep_ms(250);

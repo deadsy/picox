@@ -85,7 +85,7 @@ static const char *level_colors[] = {
 //-----------------------------------------------------------------------------
 
 // file_callback logs to the stdout interface
-static void stdout_callback(log_Event * ev) {
+static void stdout_callback(log_Event *ev) {
 	char buf[16];
 	timestamp(buf, sizeof(buf), ev->time);
 	if (L.color) {
@@ -101,7 +101,7 @@ static void stdout_callback(log_Event * ev) {
 //-----------------------------------------------------------------------------
 
 // file_callback logs to a file interface
-static void file_callback(log_Event * ev) {
+static void file_callback(log_Event *ev) {
 	char buf[16];
 	timestamp(buf, sizeof(buf), ev->time);
 	fprintf(ev->udata, "%d: %s %s %s(%d) ", ev->core, buf, level_strings[ev->level], ev->file, ev->line);
@@ -111,7 +111,7 @@ static void file_callback(log_Event * ev) {
 }
 
 // log_add_fp adds a file as logging output
-int log_add_fp(FILE * fp, int level) {
+int log_add_fp(FILE *fp, int level) {
 	return log_add_callback(file_callback, fp, level);
 }
 
