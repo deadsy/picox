@@ -26,7 +26,7 @@ clean:
 #------------------------------------------------------------------------------
 # pico sdk
 
-SDK_VER = 2.2.0
+SDK_VER = 2.3.1
 SDK_URL = https://github.com/raspberrypi/pico-sdk/releases/download/$(SDK_VER)/pico-sdk-$(SDK_VER).tar.gz
 SDK_FILE = pico-sdk-$(SDK_VER).tar.gz
 SDK_TGZ = $(DL_DIR)/$(SDK_FILE)
@@ -45,7 +45,7 @@ $(SDK_TGZ):
 #------------------------------------------------------------------------------
 # pico extras
 
-EXTRAS_VER = 2.2.0
+EXTRAS_VER = 2.3.1
 EXTRAS_URL = https://github.com/raspberrypi/pico-extras/archive/refs/tags/sdk-$(EXTRAS_VER).tar.gz
 EXTRAS_FILE = pico-extras-$(EXTRAS_VER).tar.gz
 EXTRAS_TGZ = $(DL_DIR)/$(EXTRAS_FILE)
@@ -63,7 +63,7 @@ $(EXTRAS_TGZ):
 #------------------------------------------------------------------------------
 # pico examples
 
-EXAMPLES_VER = 2.2.0
+EXAMPLES_VER = 2.3.1
 EXAMPLES_URL = https://github.com/raspberrypi/pico-examples/archive/refs/tags/sdk-$(EXAMPLES_VER).tar.gz
 EXAMPLES_FILE = pico-examples-$(EXAMPLES_VER).tar.gz
 EXAMPLES_TGZ = $(DL_DIR)/$(EXAMPLES_FILE)
@@ -81,7 +81,7 @@ $(EXAMPLES_TGZ):
 #------------------------------------------------------------------------------
 # pico playground
 
-PLAYGROUND_VER = 2.2.0
+PLAYGROUND_VER = 2.3.1
 PLAYGROUND_URL = https://github.com/raspberrypi/pico-playground/archive/refs/tags/sdk-$(PLAYGROUND_VER).tar.gz
 PLAYGROUND_FILE = pico-playground-$(PLAYGROUND_VER).tar.gz
 PLAYGROUND_TGZ = $(DL_DIR)/$(PLAYGROUND_FILE)
@@ -99,8 +99,8 @@ $(PLAYGROUND_TGZ):
 #------------------------------------------------------------------------------
 # gnu arm tools
 
-GNU_ARM_VER = 15.2.rel1
-GNU_ARM_URL = https://developer.arm.com/-/media/Files/downloads/gnu/$(GNU_ARM_VER)/binrel/arm-gnu-toolchain-$(GNU_ARM_VER)-x86_64-arm-none-eabi.tar.xz
+GNU_ARM_VER = 16.2.rel1
+GNU_ARM_URL = https://gitlab.arm.com/api/v4/projects/tooling%2Fgnu-toolchains-for-arm/packages/generic/gnu-toolchain/$(GNU_ARM_VER)/arm-gnu-toolchain-$(GNU_ARM_VER)-x86_64-arm-none-eabi.tar.xz
 GNU_ARM_FILE = arm-gnu-toolchain-$(GNU_ARM_VER)-x86_64-arm-none-eabi.tar.xz
 GNU_ARM_TXZ = $(DL_DIR)/$(GNU_ARM_FILE)
 
@@ -133,7 +133,7 @@ $(GNU_RISCV_TGZ):
 #------------------------------------------------------------------------------
 # picotool
 
-PT_VER = 2.2.0-a4
+PT_VER = 2.3.1
 PT_URL = https://github.com/raspberrypi/picotool/releases/download/$(PT_VER)/picotool-$(PT_VER).tar.gz
 PT_FILE = picotool-$(PT_VER).tar.gz
 PT_TGZ = $(DL_DIR)/$(PT_FILE)
@@ -157,6 +157,13 @@ $(PT_TGZ):
 
 #------------------------------------------------------------------------------
 # tinyusb (extract to sdk directory)
+#
+# Overrides the version pinned by the pico sdk (2.3.1 pins 86ad6e5 = 0.18.0).
+# 6252448 is the merge of tinyusb PR #3585: fixes an RP2350 hard fault in
+# unaligned_memcpy() to USB DPRAM (compiler widened byte copies into unaligned
+# 16/32-bit stores). Needed by PicoRx (USB audio) on RP2350 boards.
+# 331c263 (0.19.0) was the previous PicoRx-compatible pin; 0.20.0 broke PicoRx.
+# 0.21.0 contains this fix - a candidate to move to once tested with PicoRx.
 
 #USB_VER = 331c263
 USB_VER = 6252448
@@ -177,7 +184,7 @@ $(USB_TGZ):
 #------------------------------------------------------------------------------
 # mbed tls (extract to sdk directory)
 
-TLS_VER = 107ea89
+TLS_VER = 0bebf8b
 TLS_URL = https://github.com/Mbed-TLS/mbedtls/tarball/$(TLS_VER)
 TLS_FILE = mbedtls-$(TLS_VER).tar.gz
 TLS_TGZ = $(DL_DIR)/$(TLS_FILE)
@@ -213,7 +220,7 @@ $(LWIP_TGZ):
 #------------------------------------------------------------------------------
 # btstack (extract to sdk directory)
 
-BT_VER = 501e6d2
+BT_VER = eb0bb8b
 BT_URL = https://github.com/bluekitchen/btstack/tarball/$(BT_VER)
 BT_FILE = btstack-$(BT_VER).tar.gz
 BT_TGZ = $(DL_DIR)/$(BT_FILE)
@@ -231,7 +238,7 @@ $(BT_TGZ):
 #------------------------------------------------------------------------------
 # cyw43 driver (extract to sdk directory)
 
-CYW_VER = dd75682
+CYW_VER = 055d642
 CYW_URL = https://github.com/georgerobotics/cyw43-driver/tarball/$(CYW_VER)
 CYW_FILE = cyw43-driver-$(CYW_VER).tar.gz
 CYW_TGZ = $(DL_DIR)/$(CYW_FILE)
@@ -263,7 +270,7 @@ PIO_BUILD = $(SDK_DIR)/build
 #------------------------------------------------------------------------------
 # tiny go
 
-TGO_VER = 0.39.0
+TGO_VER = 0.45.0
 TGO_URL = https://github.com/tinygo-org/tinygo/releases/download/v$(TGO_VER)/tinygo_$(TGO_VER)_amd64.deb
 TGO_FILE = tinygo_$(TGO_VER)_amd64.deb
 TGO_DEB = $(DL_DIR)/$(TGO_FILE)
