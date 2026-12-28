@@ -36,7 +36,7 @@ $(SDK_TGZ):
 	mkdir -p $(DL_DIR)
 	wget $(SDK_URL) -O $(SDK_TGZ)
 
-.stamp_sdk: $(SDK_TGZ) .stamp_usb .stamp_tls .stamp_lwip .stamp_bt .stamp_cyw
+.stamp_sdk: $(SDK_TGZ) .stamp_usb .stamp_piousb .stamp_tls .stamp_lwip .stamp_bt .stamp_cyw
 	mkdir -p $(SDK_DIR)
 	tar -C $(SDK_DIR) -zxf $(SDK_TGZ) --strip-components 1
 	patch -d $(SDK_DIR) -p1 < 100-waveshare.patch
@@ -179,6 +179,29 @@ $(USB_TGZ):
 .stamp_usb: $(USB_TGZ)
 	mkdir -p $(USB_DIR)
 	tar -C $(USB_DIR) -zxf $(USB_TGZ) --strip-components 1
+	touch $@
+
+#------------------------------------------------------------------------------
+# Pico-PIO-USB (extract into tinyusb, where its rp2040/rp2350 build looks for it)
+#
+# USB host/device on PIO pins: the Adafruit Fruit Jam's USB-A host ports.
+# 675543b is the commit tinyusb's tools/get_deps.py pins for the tinyusb above
+# (6252448); move the two together. With it present, the sdk's tinyusb build
+# defines the tinyusb_pico_pio_usb library (CFG_TUH_RPI_PIO_USB).
+
+PIOUSB_VER = 675543b
+PIOUSB_URL = https://github.com/sekigon-gonnoc/Pico-PIO-USB/tarball/$(PIOUSB_VER)
+PIOUSB_FILE = Pico-PIO-USB-$(PIOUSB_VER).tar.gz
+PIOUSB_TGZ = $(DL_DIR)/$(PIOUSB_FILE)
+PIOUSB_DIR = $(USB_DIR)/hw/mcu/raspberry_pi/Pico-PIO-USB
+
+$(PIOUSB_TGZ):
+	mkdir -p $(DL_DIR)
+	wget $(PIOUSB_URL) -O $(PIOUSB_TGZ)
+
+.stamp_piousb: $(PIOUSB_TGZ) .stamp_usb
+	mkdir -p $(PIOUSB_DIR)
+	tar -C $(PIOUSB_DIR) -zxf $(PIOUSB_TGZ) --strip-components 1
 	touch $@
 
 #------------------------------------------------------------------------------
